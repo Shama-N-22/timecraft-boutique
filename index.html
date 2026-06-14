@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TimeCraft & Thread — Handmade Watches & Crochet Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060606;--bg2:#0d0d0d;--bg3:#121212;--bg4:#1a1a1a;
+  --acc:#c9a96e;--acc2:#a07840;--accl:rgba(201,169,110,0.12);
+  --rose:#c97a8a;--rosel:rgba(201,122,138,0.12);
+  --txt:#f5f2eb;--txt2:#a39c93;--txt3:#615c57;
+  --bdr:rgba(255,255,255,0.06);--bdr2:rgba(201,169,110,0.22);
+  --fd:'Cormorant Garamond',serif;--fb:'Inter',sans-serif;
+  --r:12px;--rpill:999px;--tr:.25s cubic-bezier(0.4, 0, 0.2, 1);--max:1160px
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);font-size:15px;color:var(--txt);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px}
+
+/* ── NAV ── */
+nav{background:rgba(6,6,6,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);position:sticky;top:0;z-index:99}
+.ni{display:flex;align-items:center;justify-content:space-between;height:68px}
+.nlogo{font-family:var(--fd);font-size:24px;font-weight:700;color:var(--acc);letter-spacing:.5px}
+.nlogo span{color:var(--rose);font-style:italic}
+.nlinks{display:flex;align-items:center;gap:32px;list-style:none}
+.nlinks a{font-size:13px;font-weight:400;color:var(--txt2);letter-spacing:.5px;transition:color var(--tr)}
+.nlinks a:hover{color:var(--acc)}
+.ncta{background:var(--acc)!important;color:#0a0a0a!important;padding:9px 22px;border-radius:var(--rpill);font-size:13px!important;font-weight:600!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:22px;height:1.5px;background:var(--txt2);display:block;border-radius:2px}
+.mmenu{display:none;flex-direction:column;padding:12px 28px 20px;background:var(--bg2);border-top:1px solid var(--bdr)}
+.mmenu.open{display:flex}
+.mmenu a{font-size:14px;color:var(--txt2);padding:11px 0;border-bottom:1px solid var(--bdr);font-weight:300}
+.mmenu a:last-child{border:none;color:var(--acc)}
+
+/* ── UNIFIED JET BLACK HERO SCREEN ── */
+.hero{
+  padding:120px 0 92px;text-align:center;position:relative;overflow:hidden;
+  background-color:var(--bg);
+  background-image: 
+    linear-gradient(to bottom, rgba(6,6,6,0.88) 0%, #060606 100%),
+    linear-gradient(to right, rgba(0,0,0,0.4) 0%, transparent 50%, rgba(0,0,0,0.4) 100%),
+    url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=40&w=800'),
+    url('https://images.unsplash.com/photo-1608744882201-52a7f7f3dd60?auto=format&fit=crop&q=40&w=800');
+  background-position: center, center, left center, right center;
+  background-size: cover, cover, 50% 100%, 50% 100%;
+  background-repeat: no-repeat;
+  background-blend-mode: normal, normal, luminosity, luminosity;
+}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(201,169,110,.08);color:var(--acc);font-size:12px;font-weight:500;padding:6px 16px;border-radius:var(--rpill);margin-bottom:28px;border:1px solid var(--bdr2);letter-spacing:.5px}
+.bdot{width:6px;height:6px;background:var(--rose);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.6)}}
+.htag{font-size:11px;font-weight:600;color:var(--rose);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px}
+.h1{font-family:var(--fd);font-size:clamp(2.8rem,6.5vw,4.8rem);font-weight:700;line-height:1.08;letter-spacing:-.5px;color:var(--txt);max-width:800px;margin:0 auto 12px}
+.h1 .g{background:linear-gradient(135deg,var(--acc),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.h1 em{font-style:italic;color:var(--txt2);font-weight:400}
+.hsub{font-size:clamp(.95rem,2vw,1.15rem);color:var(--txt2);max-width:540px;margin:22px auto 44px;line-height:1.8;font-weight:300}
+.hbtns{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.btnp{background:var(--acc);color:#0a0a0a;padding:15px 34px;border-radius:var(--rpill);font-size:14px;font-weight:600;letter-spacing:.3px;transition:all var(--tr);display:inline-block}
+.btnp:hover{background:var(--acc2);transform:translateY(-2px)}
+.btns{background:transparent;color:var(--txt);padding:14px 30px;border-radius:var(--rpill);font-size:14px;font-weight:400;border:1px solid rgba(255,255,255,.15);transition:all var(--tr);display:inline-block}
+.btns:hover{border-color:var(--acc);color:var(--acc)}
+
+/* ── PROOF & COLLAGE ── */
+.proof{margin-top:48px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.avrow{display:flex}
+.av{width:32px;height:32px;border-radius:50%;border:2.5px solid var(--bg);margin-left:-9px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0}
+.avrow .av:first-child{margin-left:0}
+.ptxt{font-size:13px;color:var(--txt3)}.ptxt strong{color:var(--txt2);font-weight:500}
+.stars{color:var(--acc);font-size:13px;letter-spacing:2px}
+
+.collage{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;max-width:720px;margin:64px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--bdr)}
+.col-tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.t1{background:#111008;color:var(--acc);border-right:1px solid var(--bdr)}
+.t2{background:#0d0d14;color:#a89fc4}
+.t3{background:#140c0e;color:var(--rose);border-left:1px solid var(--bdr)}
+.t4{background:#0a0a09;border-top:1px solid var(--bdr);border-right:1px solid var(--bdr);flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:0}
+.t5{background:#0f0a0b;border-top:1px solid var(--bdr);flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:0}
+.t6{background:#0b0c0f;border-top:1px solid var(--bdr);border-left:1px solid var(--bdr);flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:0}
+.tile-icon{font-size:42px;line-height:1}
+.tile-lbl{font-family:var(--fd);font-size:15px;letter-spacing:.5px;font-weight:600}
+.tile-sub{font-size:11px;color:var(--txt3);font-weight:300}
+.tile-head{font-size:10px;font-weight:500;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;padding:16px 16px 10px;width:100%}
+.tile-rows{display:flex;flex-direction:column;gap:6px;padding:0 16px 16px;width:100%}
+.tile-row{display:flex;justify-content:space-between;font-size:11px}
+.tr-l{color:var(--txt2);font-weight:300}
+.stat-block{text-align:center}
+.stat-val{font-family:var(--fd);font-size:24px;font-weight:700}
+.stat-lbl{font-size:9px;color:var(--txt3);letter-spacing:.5px;margin-top:2px}
+.bundle-pill{border-radius:8px;padding:10px 12px;margin-bottom:8px;width:100%}
+
+/* ── DIVISIONS ── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr2),transparent)}
+.logos{padding:44px 28px;background:var(--bg)}
+.loglbl{text-align:center;font-size:10px;font-weight:500;color:var(--txt3);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.logrow{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.logitem{font-family:var(--fd);font-size:17px;font-weight:600;color:var(--txt3);opacity:.35;letter-spacing:.5px}
+
+.section{padding:92px 0}
+.section.alt{background:var(--bg2)}
+.ey{font-size:11px;font-weight:500;color:var(--rose);letter-spacing:2.5px;text-transform:uppercase;text-align:center;margin-bottom:12px}
+.sh{font-family:var(--fd);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;text-align:center;line-height:1.15;color:var(--txt);margin-bottom:12px;font-style:italic}
+.sp{text-align:center;font-size:14px;color:var(--txt2);margin-bottom:56px;max-width:460px;margin-left:auto;margin-right:auto;font-weight:300;line-height:1.75}
+
+/* ── ARCHITECTURE GRID ── */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--bdr);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden}
+.fc{background:var(--bg2);padding:32px 26px;transition:background var(--tr)}
+.fc:hover{background:var(--bg3)}
+.ficon{font-size:30px;margin-bottom:18px;line-height:1}
+.fname{font-family:var(--fd);font-size:1.1rem;font-weight:600;color:var(--txt);margin-bottom:9px}
+.fdesc{font-size:13px;color:var(--txt2);line-height:1.7;font-weight:300}
+
+/* ── ECO COMMERCE ENGINE ── */
+.filter-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.ftab{background:var(--bg3);color:var(--txt2);border:1px solid var(--bdr);border-radius:var(--rpill);padding:9px 20px;font-size:13px;cursor:pointer;transition:all var(--tr)}
+.ftab:hover{border-color:var(--bdr2);color:var(--txt)}
+.ftab.active{background:var(--acc);color:#0a0a0a;border-color:var(--acc);font-weight:600}
+
+.coll-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.coll-count{font-size:13px;color:var(--txt3);font-weight:300}
+.sort-select{background:var(--bg3);color:var(--txt2);border:1px solid var(--bdr);border-radius:8px;padding:7px 14px;font-size:12px;font-family:var(--fb);cursor:pointer;outline:none}
+
+.prodgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;transition:all .3s ease}
+.pcard{background:var(--bg3);border:1px solid var(--bdr);border-radius:14px;overflow:hidden;transition:border-color var(--tr),transform var(--tr);display:flex;flex-direction:column}
+.pcard:hover{border-color:var(--bdr2);transform:translateY(-4px)}
+.pcard.hidden{display:none}
+.pimg{height:190px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative;flex-shrink:0}
+.pimg-w{background:linear-gradient(135deg,#110e07,#1c1608)}
+.pimg-c{background:linear-gradient(135deg,#110a0d,#1a0d12)}
+.pimg-wc{background:linear-gradient(135deg,#0d0c14,#110a0d)}
+.plabel{position:absolute;top:12px;right:12px;font-size:10px;font-weight:600;padding:3px 10px;border-radius:var(--rpill);letter-spacing:.5px}
+.pl-w{background:rgba(201,169,110,.2);color:var(--acc)}
+.pl-c{background:rgba(201,122,138,.2);color:var(--rose)}
+.pl-wc{background:rgba(168,159,196,.2);color:#a89fc4}
+.pbadge-new{position:absolute;top:12px;left:12px;font-size:9px;font-weight:700;padding:3px 9px;border-radius:var(--rpill);background:rgba(201,169,110,.18);color:var(--acc);border:1px solid rgba(201,169,110,.3)}
+.pbadge-low{position:absolute;top:12px;left:12px;font-size:9px;font-weight:700;padding:3px 9px;border-radius:var(--rpill);background:rgba(201,122,138,.18);color:var(--rose);border:1px solid rgba(201,122,138,.3)}
+.pinfo{padding:20px;display:flex;flex-direction:column;flex:1}
+.pname{font-family:var(--fd);font-size:1.15rem;font-weight:600;color:var(--txt);margin-bottom:4px}
+.prating{font-size:11px;color:var(--acc);margin-bottom:6px}
+.pprice{font-size:14px;color:var(--acc);font-weight:500;margin-bottom:8px}
+.pdesc{font-size:12px;color:var(--txt2);line-height:1.65;font-weight:300;margin-bottom:14px;flex:1}
+.ptags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.ptag{font-size:10px;padding:3px 9px;border-radius:var(--rpill);background:var(--bg4);color:var(--txt2);border:1px solid var(--bdr)}
+.padd{width:100%;padding:11px;border-radius:var(--rpill);background:transparent;color:var(--acc);border:1px solid var(--bdr2);font-size:13px;font-weight:500;font-family:var(--fb);cursor:pointer;transition:all var(--tr);margin-top:auto}
+.padd:hover{background:var(--acc);color:#0a0a0a;border-color:var(--acc)}
+
+/* ── STEPS & TESTIMONIALS ── */
+.stepgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;margin-top:52px;position:relative}
+.stepgrid::before{content:'';position:absolute;top:24px;left:12%;right:12%;height:1px;background:repeating-linear-gradient(90deg,rgba(201,169,110,.2) 0,rgba(201,169,110,.2) 6px,transparent 6px,transparent 14px)}
+.step{text-align:center;padding:0 8px}
+.snum{width:50px;height:50px;border-radius:50%;background:var(--bg3);border:1px solid var(--bdr2);color:var(--acc);font-family:var(--fd);font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.stitle{font-family:var(--fd);font-size:1.05rem;font-weight:600;color:var(--txt);margin-bottom:9px;font-style:italic}
+.sdesc{font-size:13px;color:var(--txt2);line-height:1.65;font-weight:300}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:52px}
+.tc{background:var(--bg3);border:1px solid var(--bdr);border-radius:14px;padding:26px}
+.tstars{color:var(--acc);font-size:12px;letter-spacing:2px;margin-bottom:15px}
+.tq{font-family:var(--fd);font-size:15px;color:var(--txt2);line-height:1.75;margin-bottom:20px;font-style:italic}
+.tau{display:flex;align-items:center;gap:10px}
+.tav{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+.tname{font-size:13px;font-weight:500;color:var(--txt)}
+.trole{font-size:11px;color:var(--txt3);font-weight:300}
+
+/* ── MODAL WINDOW ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s ease;padding:20px}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--bg2);border:1px solid var(--bdr2);border-radius:20px;padding:36px 32px;max-width:440px;width:100%;position:relative;transform:translateY(20px);transition:transform .25s ease}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-close{position:absolute;top:18px;right:18px;background:var(--bg3);border:1px solid var(--bdr);color:var(--txt3);width:32px;height:32px;border-radius:50%;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-icon{font-size:56px;margin-bottom:12px;text-align:center}
+.modal-cat{font-size:10px;font-weight:600;color:var(--rose);letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:8px}
+.modal-name{font-family:var(--fd);font-size:1.65rem;font-weight:700;color:var(--txt);text-align:center;margin-bottom:6px;font-style:italic}
+.modal-price{font-size:1.15rem;color:var(--acc);font-weight:500;text-align:center;margin-bottom:18px}
+.modal-desc{font-size:13px;color:var(--txt2);line-height:1.75;font-weight:300;margin-bottom:24px;text-align:center}
+.mopt-label{font-size:11px;font-weight:500;color:var(--txt3);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;text-align:center}
+.mopt-row{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:28px}
+.qty-btn{width:36px;height:36px;border-radius:50%;background:var(--bg3);border:1px solid var(--bdr);color:var(--txt);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qty-val{font-family:var(--fd);font-size:1.4rem;font-weight:700;color:var(--txt);min-width:30px;text-align:center}
+.modal-actions{display:flex;flex-direction:column;gap:10px}
+.mbtn-p{padding:14px;border-radius:var(--rpill);background:var(--acc);color:#0a0a0a;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all var(--tr)}
+.mbtn-p:hover{background:var(--acc2)}
+.mbtn-s{padding:13px;border-radius:var(--rpill);background:transparent;color:var(--txt2);font-size:13px;cursor:pointer;border:1px solid var(--bdr);text-align:center}
+
+/* ── HUD NOTIFICATION (TOAST) ── */
+.bag-toast{position:fixed;bottom:28px;right:28px;background:#0d0d0d;border:1px solid var(--acc);border-radius:12px;padding:16px 22px;display:flex;align-items:center;gap:16px;font-size:13px;color:var(--txt);z-index:1000;transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.bag-toast.show{transform:translateY(0);opacity:1}
+
+/* ── SIDEBAR DRAWER SHOPPING CART (MY BAG) ── */
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:400px;background:var(--bg2);border-left:1px solid var(--bdr);z-index:1001;transform:translateX(100%);transition:transform .35s cubic-bezier(0.4, 0, 0.2, 1);box-shadow:-10px 0 40px rgba(0,0,0,0.5);display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-header{padding:24px;border-bottom:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center}
+.cart-title{font-family:var(--fd);font-size:1.5rem;font-weight:700;color:var(--txt)}
+.cart-close-btn{background:transparent;border:none;color:var(--txt2);font-size:20px;cursor:pointer}
+.cart-close-btn:hover{color:var(--acc)}
+.cart-items-container{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:18px}
+.cart-empty-msg{text-align:center;color:var(--txt3);margin-top:40px;font-weight:300}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--bdr)}
+.cart-item-details{display:flex;flex-direction:column;gap:2px}
+.cart-item-name{font-family:var(--fd);font-size:1.1rem;font-weight:600;color:var(--txt)}
+.cart-item-meta{font-size:12px;color:var(--txt2)}
+.cart-item-remove{background:transparent;border:none;color:var(--rose);font-size:11px;cursor:pointer;text-align:left;margin-top:4px;text-transform:uppercase;letter-spacing:0.5px}
+.cart-item-price{font-family:var(--fb);font-size:13px;color:var(--acc);font-weight:500}
+.cart-footer{padding:24px;border-top:1px solid var(--bdr);background:var(--bg3)}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:18px;font-size:14px}
+.cart-total-val{font-family:var(--fd);font-size:1.4rem;font-weight:700;color:var(--acc)}
+.checkout-btn{width:100%;padding:14px;background:var(--acc);color:#0a0a0a;border:none;border-radius:var(--rpill);font-weight:600;font-size:13px;cursor:pointer;text-transform:uppercase;letter-spacing:0.5px;transition:background var(--tr)}
+.checkout-btn:hover{background:var(--acc2)}
+
+/* FLOATING BAG CONSOLE TRIGGER */
+.floating-bag-trigger{position:fixed;bottom:28px;left:28px;background:var(--bg2);border:1px solid var(--acc);color:var(--txt);padding:14px 22px;border-radius:var(--rpill);cursor:pointer;z-index:98;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,0.5);font-size:13px;font-weight:500;transition:transform var(--tr)}
+.floating-bag-trigger:hover{transform:translateY(-2px)}
+.bag-counter-node{background:var(--acc);color:#0a0a0a;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+
+/* BOTTOM & FOOTER */
+.ctab{padding:72px 0;background:var(--bg)}
+.ctai{
+  background-color:#080808;
+  background-image:radial-gradient(ellipse at 25% 50%,rgba(201,169,110,.14) 0%,transparent 55%),radial-gradient(ellipse at 78% 50%,rgba(201,122,138,.1) 0%,transparent 50%);
+  border:1px solid var(--bdr);border-radius:20px;padding:72px 48px;text-align:center
+}
+.ctai h2{font-family:var(--fd);font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:var(--txt);margin-bottom:14px;font-style:italic;line-height:1.18}
+.ctai p{font-size:15px;color:var(--txt2);margin-bottom:32px;font-weight:300}
+.ctabtns{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.bw{background:var(--acc);color:#0a0a0a;padding:14px 30px;border-radius:var(--rpill);font-size:14px;font-weight:600;transition:all var(--tr);display:inline-block}
+.bw:hover{background:var(--acc2);transform:translateY(-2px)}
+.bg2{background:transparent;color:var(--txt2);padding:13px 26px;border-radius:var(--rpill);font-size:14px;font-weight:400;border:1px solid rgba(255,255,255,.12);transition:all var(--tr);display:inline-block}
+
+footer{background:var(--bg2);border-top:1px solid var(--bdr);padding:60px 0 32px}
+.fgrid2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.fbrand .flogo{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--acc);display:block;margin-bottom:12px}
+.fbrand .flogo span{color:var(--rose);font-style:italic}
+.fbrand p{font-size:13px;color:var(--txt3);line-height:1.7;max-width:220px;font-weight:300}
+.fcol h4{font-size:10px;font-weight:600;color:var(--txt);margin-bottom:16px;letter-spacing:1.5px;text-transform:uppercase}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fcol ul li a{font-size:13px;color:var(--txt3);font-weight:300}
+.fcol ul li a:hover{color:var(--acc)}
+.fbot{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--bdr);flex-wrap:wrap;gap:12px}
+.fcopy{font-size:12px;color:var(--txt3);font-weight:300}
+.fsoc display:flex;gap:10px}
+
+@media(max-width:768px){
+  .nlinks{display:none}
+  .hamburger{display:flex}
+  .collage{grid-template-columns:1fr 1fr;max-width:420px}
+  .t2{display:none}
+  .fgrid2{grid-template-columns:1fr 1fr}
+  .fbrand{grid-column:1/-1}
+  .hero{background-image:linear-gradient(to bottom, rgba(6,6,6,0.92) 0%, #060606 100%), url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=40&w=800');background-size:cover;background-position:center;background-blend-mode:luminosity}
+}
+@media(max-width:480px){
+  .hbtns{flex-direction:column}
+  .hbtns a{width:100%;text-align:center}
+  .fgrid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav>
+  <div class="container">
+    <div class="ni">
+      <span class="nlogo">TimeCraft <span>& Thread</span></span>
+      <ul class="nlinks">
+        <li><a href="#collection">Watches</a></li>
+        <li><a href="#collection">Crochet</a></li>
+        <li><a href="#collection">Bundles</a></li>
+        <li><a href="#" onclick="toggleCartDrawer(event)">My Bag</a></li>
+        <li><a href="#collection" class="ncta">Shop Now</a></li>
+      </ul>
+      <button class="hamburger" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mmenu" id="mm">
+    <a href="#collection" onclick="document.getElementById('mm').classList.remove('open')">Watches</a>
+    <a href="#collection" onclick="document.getElementById('mm').classList.remove('open')">Crochet</a>
+    <a href="#collection" onclick="document.getElementById('mm').classList.remove('open')">Bundles</a>
+    <a href="#" onclick="document.getElementById('mm').classList.remove('open'); toggleCartDrawer(event)">My Bag</a>
+    <a href="#collection" onclick="document.getElementById('mm').classList.remove('open')">Shop Now →</a>
+  </div>
+</nav>
+
+<!-- FLOATING BAG CONSOLE TRIGGER -->
+<button class="floating-bag-trigger" onclick="toggleCartDrawer(event)">
+  <span>🛍️ My Bag</span>
+  <span class="bag-counter-node" id="floating-bag-count">0</span>
+</button>
+
+<!-- HERO SCREEN WITH UNIFIED DARK CONTRAST BACKGROUND -->
+<section class="hero">
+  <div class="container">
+    <div class="badge"><span class="bdot"></span> Handmade in limited batches · Free shipping over $120</div>
+    <p class="htag">Precision meets warmth</p>
+    <h1 class="h1"><span class="g">Time, crafted.</span><br><em>Thread, woven.</em></h1>
+    <p class="hsub">Where Swiss-inspired watchmaking meets heirloom crochet artistry. Two ancient crafts, one modern boutique — built for people who value the handmade.</p>
+    <div class="hbtns">
+      <a href="#collection" class="btnp">Explore the collection</a>
+      <a href="#collection" class="btns">Our craft story →</a>
+    </div>
+    <div class="proof">
+      <div class="avrow">
+        <div class="av" style="background:#6b4f2a;color:#c9a96e">SK</div>
+        <div class="av" style="background:#4a2030;color:#c97a8a">MR</div>
+        <div class="av" style="background:#2a3550;color:#a89fc4">PL</div>
+        <div class="av" style="background:#1e3828;color:#7ab98a">JW</div>
+        <div class="av" style="background:#3a2810;color:#c9a96e">AK</div>
+      </div>
+      <span class="ptxt"><strong>2,800+ customers</strong> who cherish the handmade</span>
+      <span class="stars">★★★★★</span>
+      <span class="ptxt" style="color:var(--acc)">4.9 / 5</span>
+    </div>
+
+    <!-- PREVIEW MATRIX GRID -->
+    <div class="collage">
+      <div class="col-tile t1">
+        <div class="tile-icon">⌚</div>
+        <div class="tile-lbl">Timepieces</div>
+        <div class="tile-sub">Precision crafted</div>
+      </div>
+      <div class="col-tile t2" style="font-family:'Cormorant Garamond',serif;padding:28px;text-align:center">
+        <div style="font-size:32px;margin-bottom:12px;color:rgba(168,159,196,.5)">✦</div>
+        <div style="font-size:18px;line-height:1.45;font-style:italic;color:#a89fc4">"Time is the most precious thread we weave."</div>
+      </div>
+      <div class="col-tile t3">
+        <div class="tile-icon">🧶</div>
+        <div class="tile-lbl">Crochet Art</div>
+        <div class="tile-sub">Heirloom quality</div>
+      </div>
+      <div class="col-tile t4">
+        <div class="tile-head">Materials</div>
+        <div class="tile-rows">
+          <div class="tile-row"><span class="tr-l">Sapphire glass</span><span style="color:var(--acc)">✓</span></div>
+          <div class="tile-row"><span class="tr-l">316L steel case</span><span style="color:var(--acc)">✓</span></div>
+          <div class="tile-row"><span class="tr-l">Merino wool</span><span style="color:var(--rose)">✓</span></div>
+          <div class="tile-row"><span class="tr-l">Egyptian cotton</span><span style="color:var(--rose)">✓</span></div>
+        </div>
+      </div>
+      <div class="col-tile t5">
+        <div class="tile-head">By the numbers</div>
+        <div class="tile-rows" style="gap:14px">
+          <div class="stat-block"><div class="stat-val" style="color:var(--acc)">12</div><div class="stat-lbl">Watch models</div></div>
+          <div class="stat-block"><div class="stat-val" style="color:var(--rose)">30+</div><div class="stat-lbl">Crochet patterns</div></div>
+        </div>
+      </div>
+      <div class="col-tile t6">
+        <div class="tile-head">Bundles</div>
+        <div class="tile-rows">
+          <div class="bundle-pill" style="background:rgba(201,169,110,.1);border:1px solid rgba(201,169,110,.2)">
+            <div style="font-size:11px;color:var(--acc);font-weight:500">Watch + Strap</div>
+            <div style="font-size:10px;color:var(--txt3);margin-top:2px;font-weight:300">Crocheted watch band</div>
+          </div>
+          <div class="bundle-pill" style="background:rgba(201,122,138,.08);border:1px solid rgba(201,122,138,.2)">
+            <div style="font-size:11px;color:var(--rose);font-weight:500">Gift Set</div>
+            <div style="font-size:10px;color:var(--txt3);margin-top:2px;font-weight:300">Watch + pouch + card</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SYNDICATE LOGO MARQUEE -->
+<div class="logos">
+  <div class="loglbl">As seen in</div>
+  <div class="logrow">
+    <span class="logitem">Vogue Living</span>
+    <span class="logitem">Craft Weekly</span>
+    <span class="logitem">Etsy Editors</span>
+    <span class="logitem">Hodinkee</span>
+    <span class="logitem">Apartment Therapy</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PHILOSOPHY / FEATURES -->
+<section class="section">
+  <div class="container">
+    <div class="ey">Our philosophy</div>
+    <h2 class="sh">Why watches & crochet?</h2>
+    <p class="sp">Both are about patience, precision, and the beauty of something made by hand — stitch by stitch, gear by gear.</p>
+    <div class="fgrid">
+      <div class="fc"><div class="ficon">⌚</div><div class="fname">Handcrafted Watches</div><div class="fdesc">Each timepiece assembled to order. Sapphire crystal, Japanese movements, personalised engravings available.</div></div>
+      <div class="fc"><div class="ficon">🧶</div><div class="fname">Artisan Crochet</div><div class="fdesc">Blankets, bags, accessories — made with heirloom-grade merino and cotton. No two pieces are identical.</div></div>
+      <div class="fc"><div class="ficon">🎁</div><div class="fname">Craft Bundles</div><div class="fdesc">Pair a watch with a crocheted strap, pouch, or gift wrap. The perfect handmade gift for someone special.</div></div>
+      <div class="fc"><div class="ficon">✉️</div><div class="fname">Made-to-Order</div><div class="fdesc">Custom colourways, engravings, and sizes. Tell us your vision — we'll make it exactly right.</div></div>
+      <div class="fc"><div class="ficon">♻️</div><div class="fname">Sustainably Sourced</div><div class="fdesc">Recycled steel casings, GOTS-certified yarns, plastic-free packaging. Luxury shouldn't cost the earth.</div></div>
+      <div class="fc"><div class="ficon">🛡️</div><div class="fname">Lifetime Care</div><div class="fdesc">Free movement service at 5 years. Crochet repairs always free. We stand behind every piece we ship.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COLLECTION -->
+<section class="section alt" id="collection">
+  <div class="container">
+    <div class="ey">The collection</div>
+    <h2 class="sh">Explore our pieces</h2>
+    <p class="sp">Limited runs, made in small batches — once they're gone, they're gone.</p>
+
+    <!-- CONTROL ELEMENT INTERFACES -->
+    <div class="filter-bar">
+      <button class="ftab active" onclick="filterProducts('all',this)">All pieces</button>
+      <button class="ftab" onclick="filterProducts('watch',this)">⌚ Watches</button>
+      <button class="ftab" onclick="filterProducts('crochet',this)">🧶 Crochet</button>
+      <button class="ftab" onclick="filterProducts('bundle',this)">🎁 Bundles</button>
+      <button class="ftab" onclick="filterProducts('custom',this)">✦ Custom</button>
+    </div>
+
+    <div class="coll-meta">
+      <span class="coll-count" id="prod-count">11 pieces</span>
+      <select class="sort-select" onchange="sortProducts(this.value)">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to high</option>
+        <option value="price-desc">Price: High to low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+
+    <!-- MAIN PRODUCT RENDER MATRIX -->
+    <div class="prodgrid" id="prodgrid">
+
+      <!-- ITEM 1 -->
+      <div class="pcard" data-cat="watch" data-price="285" data-name="The Dusk Automatic">
+        <div class="pimg pimg-w">
+          <span>⌚</span>
+          <span class="plabel pl-w">Watches</span>
+          <span class="pbadge-new">New</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">The Dusk Automatic</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(48)</span></div>
+          <div class="pprice">From $285</div>
+          <div class="pdesc">Sunburst dial, 40mm steel case, domed sapphire crystal. 5-day power reserve. 4 dial colours.</div>
+          <div class="ptags"><span class="ptag">Sapphire crystal</span><span class="ptag">Japanese movement</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="pcard" data-cat="watch" data-price="340" data-name="The Midnight Field">
+        <div class="pimg" style="background:linear-gradient(135deg,#080c10,#0f1a24)">
+          <span>🕛</span>
+          <span class="plabel pl-w">Watches</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">The Midnight Field</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(31)</span></div>
+          <div class="pprice">From $340</div>
+          <div class="pdesc">Military-inspired field watch. 38mm brushed case, lume hands, canvas strap. Water resistant to 50m.</div>
+          <div class="ptags"><span class="ptag">Lume dial</span><span class="ptag">Water resistant</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 3 -->
+      <div class="pcard" data-cat="watch" data-price="420" data-name="The Aurora Dress">
+        <div class="pimg" style="background:linear-gradient(135deg,#120d08,#1e1206)">
+          <span>🌅</span>
+          <span class="plabel pl-w">Watches</span>
+          <span class="pbadge-low">Low stock</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">The Aurora Dress</div>
+          <div class="prating">★★★★☆ <span style="color:var(--txt3);font-size:11px">(19)</span></div>
+          <div class="pprice">From $420</div>
+          <div class="pdesc">Rose-gold tone case, mother-of-pearl dial, mesh bracelet. A dress watch for moments worth remembering.</div>
+          <div class="ptags"><span class="ptag">Rose gold</span><span class="ptag">3 left</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 4 -->
+      <div class="pcard" data-cat="crochet" data-price="145" data-name="The Heirloom Throw">
+        <div class="pimg pimg-c">
+          <span>🧶</span>
+          <span class="plabel pl-c">Crochet</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">The Heirloom Throw</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(72)</span></div>
+          <div class="pprice">From $145</div>
+          <div class="pdesc">100% merino wool in a timeless lattice pattern. 12 colourways. Made to order — allow 10–14 days.</div>
+          <div class="ptags"><span class="ptag">Merino wool</span><span class="ptag">12 colours</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 5 -->
+      <div class="pcard" data-cat="crochet" data-price="85" data-name="The Market Tote">
+        <div class="pimg" style="background:linear-gradient(135deg,#0d100a,#121808)">
+          <span>👜</span>
+          <span class="plabel pl-c">Crochet</span>
+          <span class="pbadge-new">New</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">The Market Tote</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(44)</span></div>
+          <div class="pprice">From $85</div>
+          <div class="pdesc">Sturdy Egyptian cotton tote, hand-crocheted open weave. Fits a 13" laptop. Choose your colour.</div>
+          <div class="ptags"><span class="ptag">Egyptian cotton</span><span class="ptag">Laptop safe</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 6 -->
+      <div class="pcard" data-cat="crochet" data-price="55" data-name="The Mini Coin Purse">
+        <div class="pimg" style="background:linear-gradient(135deg,#120a0e,#1a0d14)">
+          <span>👛</span>
+          <span class="plabel pl-c">Crochet</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">The Mini Coin Purse</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(93)</span></div>
+          <div class="pprice">From $55</div>
+          <div class="pdesc">Tiny treasure. Hand-crocheted merino with brass zip. A bestselling gift — personalise with an initial.</div>
+          <div class="ptags"><span class="ptag">Brass zip</span><span class="ptag">Personalised</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 7 -->
+      <div class="pcard" data-cat="bundle" data-price="320" data-name="The Gift Duo">
+        <div class="pimg pimg-wc">
+          <span>🎁</span>
+          <span class="plabel pl-wc">Bundle</span>
+          <span class="pbadge-new">Best seller</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">The Gift Duo</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(61)</span></div>
+          <div class="pprice">From $320</div>
+          <div class="pdesc">A Dusk watch + crocheted pouch + handwritten card. Beautifully wrapped. Save $40 vs buying separately.</div>
+          <div class="ptags"><span class="ptag">Save $40</span><span class="ptag">Gift ready</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 8 -->
+      <div class="pcard" data-cat="bundle" data-price="195" data-name="The Cosy Pair">
+        <div class="pimg" style="background:linear-gradient(135deg,#0d0a12,#140f1c)">
+          <span>🤲</span>
+          <span class="plabel pl-wc">Bundle</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">The Cosy Pair</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(27)</span></div>
+          <div class="pprice">From $195</div>
+          <div class="pdesc">Heirloom Throw + Mini Coin Purse in matching colours. A complete crochet gift set. Save $30.</div>
+          <div class="ptags"><span class="ptag">Save $30</span><span class="ptag">Matching set</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 9 -->
+      <div class="pcard" data-cat="custom" data-price="65" data-name="Crocheted Watch Strap">
+        <div class="pimg" style="background:linear-gradient(135deg,#0a0d0f,#0f1510)">
+          <span>💍</span>
+          <span class="plabel" style="background:rgba(168,159,196,.2);color:#a89fc4">Custom</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">Crocheted Watch Strap</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(38)</span></div>
+          <div class="pprice">From $65</div>
+          <div class="pdesc">Fits any standard 20mm lug. Pick your yarn colour, stitch pattern, and buckle finish. Ships in 7 days.</div>
+          <div class="ptags"><span class="ptag">20mm lug</span><span class="ptag">7 day turnaround</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 10 -->
+      <div class="pcard" data-cat="custom" data-price="120" data-name="Engraved Dusk Watch">
+        <div class="pimg" style="background:linear-gradient(135deg,#110e07,#1c1608)">
+          <span>✍️</span>
+          <span class="plabel" style="background:rgba(168,159,196,.2);color:#a89fc4">Custom</span>
+          <span class="pbadge-new">Popular</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">Engraved Dusk Watch</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(55)</span></div>
+          <div class="pprice">From $120</div>
+          <div class="pdesc">Add a personal engraving to the caseback of any watch. Up to 40 characters. Makes it truly one of a kind.</div>
+          <div class="ptags"><span class="ptag">40 characters</span><span class="ptag">Permanent</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+      <!-- ITEM 11 -->
+      <div class="pcard" data-cat="bundle" data-price="490" data-name="The Full Craft Set">
+        <div class="pimg" style="background:linear-gradient(135deg,#0d0c14,#110a0d)">
+          <span>✨</span>
+          <span class="plabel pl-wc">Bundle</span>
+          <span class="pbadge-low">Limited</span>
+        </div>
+        <div class="pinfo">
+          <div class="pname">The Full Craft Set</div>
+          <div class="prating">★★★★★ <span style="color:var(--txt3);font-size:11px">(8)</span></div>
+          <div class="pprice">From $490</div>
+          <div class="pdesc">Everything: Dusk Watch + Heirloom Throw + Market Tote + Coin Purse. The ultimate handmade gift. Save $90.</div>
+          <div class="ptags"><span class="ptag">Save $90</span><span class="ptag">6 items only</span></div>
+          <button class="padd" onclick="launchQuickView(this)">Add to bag</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- EMPTY FALLBACK STATE -->
+    <div class="empty-state" id="empty-state" style="display:none">
+      <div style="font-size:48px;margin-bottom:16px">🔍</div>
+      <div style="font-family:var(--fd);font-size:1.4rem;font-weight:600;color:var(--txt);margin-bottom:8px;font-style:italic">No pieces found</div>
+      <div style="font-size:13px;color:var(--txt2)">Try a different filter above</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTERACTIVE TRANSACTION MODAL LAYER -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-icon" id="m-icon"></div>
+    <div class="modal-cat" id="m-cat"></div>
+    <div class="modal-name" id="m-name"></div>
+    <div class="modal-price" id="m-price"></div>
+    <div class="modal-desc" id="m-desc"></div>
+    <div class="modal-opts">
+      <div class="mopt-label">Quantity</div>
+      <div class="mopt-row">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-val" id="qty-val">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="mbtn-p" onclick="executeAddToBag()">Confirm Selection</button>
+      <button class="mbtn-s" onclick="closeModal()">Keep browsing</button>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR DRAWER SHOPPING CART (MY BAG) -->
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <span class="cart-title">My Bag</span>
+    <button class="cart-close-btn" onclick="toggleCartDrawer(event)">✕</button>
+  </div>
+  <div class="cart-items-container" id="cart-items-container">
+    <p class="cart-empty-msg">Your bag is completely empty.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Estimated Total:</span>
+      <span class="cart-total-val" id="cart-total-val">$0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="alert('Proceeding to checkout!')">Secure Checkout →</button>
+  </div>
+</div>
+
+<!-- TRANSACTION FEEDBACK DISPATCHER (TOAST) -->
+<div class="bag-toast" id="bag-toast">
+  <span id="toast-text">Item successfully queued!</span>
+</div>
+
+<!-- FLOATING BAG CONSOLE TRIGGER -->
+<button class="floating-bag-trigger" onclick="toggleCartDrawer(event)">
+  <span>🛍️ My Bag</span>
+  <span class="bag-counter-node" id="floating-bag-count">0</span>
+</button>
+
+<div class="divider"></div>
+
+<!-- OPERATIONS WORKFLOW MATRIX -->
+<section class="section">
+  <div class="container">
+    <div class="ey">How it works</div>
+    <h2 class="sh">From our hands to yours</h2>
+    <p class="sp">Every order is a collaboration between maker and wearer — here's what to expect.</p>
+    <div class="stepgrid">
+      <div class="step"><div class="snum">1</div><div class="stitle">Browse & choose</div><div class="sdesc">Pick a watch, crochet piece, or bundle — or start a custom order and tell us your vision.</div></div>
+      <div class="step"><div class="snum">2</div><div class="stitle">We make it</div><div class="sdesc">Your piece is crafted to order — assembled, stitched, and quality-checked entirely by hand.</div></div>
+      <div class="step"><div class="snum">3</div><div class="stitle">Packaged with care</div><div class="sdesc">Wrapped in sustainable materials with a handwritten note from your maker. No plastic, ever.</div></div>
+      <div class="step"><div class="snum">4</div><div class="stitle">Loved for life</div><div class="sdesc">Free repairs and servicing for the life of your piece. We're here long after the sale is done.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VERIFIED SOCIAL PROOF MATRIX -->
+<section class="section alt" id="story">
+  <div class="container">
+    <div class="ey">What customers say</div>
+    <h2 class="sh">Loved by those who value craft</h2>
+    <div class="tgrid">
+      <div class="tc"><div class="tstars">★★★★★</div><div class="tq">"The watch arrived with a little crocheted pouch I didn't even order — they just included it. That's the kind of business I want to support forever."</div><div class="tau"><div class="tav" style="background:#1e1408;color:#c9a96e">SK</div><div><div class="tname">Sunita K.</div><div class="trole">Verified buyer · Watch + Bundle</div></div></div></div>
+      <div class="tc"><div class="tstars">★★★★★</div><div class="tq">"My mother burst into tears when she opened it. The crocheted throw is the most beautiful thing I've ever gifted anyone. The quality is extraordinary."</div><div class="tau"><div class="tav" style="background:#1a0a10;color:#c97a8a">MR</div><div><div class="tname">Margot R.</div><div class="trole">Verified buyer · Heirloom Throw</div></div></div></div>
+      <div class="tc"><div class="tstars">★★★★★</div><div class="tq">"I've bought 6 watches from big brands. The Dusk Automatic is the one I actually wear every day. It feels alive in a way the others simply don't."</div><div class="tau"><div class="tav" style="background:#0e1020;color:#a89fc4">PL</div><div><div class="tname">Paolo L.</div><div class="trole">Verified buyer · Dusk Automatic</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONVERSIONS TERMINAL ENTRY POINT -->
+<section class="ctab">
+  <div class="container">
+    <div class="ctai">
+      <h2>Time is handmade.<br>So is everything we sell.</h2>
+      <p>Join 2,800+ customers who chose craft over mass production — and never looked back.</p>
+      <div class="ctabtns">
+        <a href="#collection" class="bw">Browse the collection</a>
+        <a href="#collection" class="bg2">Start a custom order →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHIVAL DATA FOOTER -->
+<footer>
+  <div class="container">
+    <div class="fgrid2">
+      <div class="fbrand">
+        <span class="flogo">TimeCraft <span>& Thread</span></span>
+        <p>Handcrafted watches and crochet art, made with patience, purpose, and pride. Every piece, by hand.</p>
+      </div>
+      <div class="fcol"><h4>Shop</h4><ul><li><a href="#collection">Watches</a></li><li><a href="#collection">Crochet</a></li><li><a href="#collection">Bundles</a></li><li><a href="#collection">Custom orders</a></li></ul></div>
+      <div class="fcol"><h4>Studio</h4><ul><li><a href="#story">Our story</a></li><li><a href="#story">The makers</a></li><li><a href="#story">Materials</a></li><li><a href="#story">Journal</a></li></ul></div>
+      <div class="fcol"><h4>Support</h4><ul><li><a href="#story">Shipping</a></li><li><a href="#story">Returns</a></li><li><a href="#story">Lifetime care</a></li><li><a href="#story">Contact us</a></li></ul></div>
+    </div>
+    <div class="fbot">
+      <span class="fcopy">© 2026 TimeCraft & Thread. All rights reserved. Made with love, by hand.</span>
+      <div class="fsoc"><a href="#collection">𝕏</a><a href="#collection">in</a><a href="#collection">◎</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- SYSTEM ARCHITECTURE JAVASCRIPT LAYER -->
+<script>
+let currentQuantity = 1;
+let selectedItemName = "";
+let selectedItemPrice = 0;
+let memoryCart = [];
+
+function toggleCartDrawer(event) {
+  if(event) event.preventDefault();
+  document.getElementById('cart-drawer').classList.toggle('open');
+}
+
+function filterProducts(category, tabElement) {
+  document.querySelectorAll('.ftab').forEach(btn => btn.classList.remove('active'));
+  tabElement.classList.add('active');
+  
+  let structuralCards = document.querySelectorAll('.pcard');
+  let visibleCounter = 0;
+  
+  structuralCards.forEach(card => {
+    if (category === 'all' || card.getAttribute('data-cat') === category) {
+      card.classList.remove('hidden');
+      visibleCounter++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  
+  document.getElementById('prod-count').innerText = `${visibleCounter} piece${visibleCounter !== 1 ? 's' : ''}`;
+  document.getElementById('empty-state').style.display = visibleCounter === 0 ? 'block' : 'none';
+}
+
+function sortProducts(sortingCriteria) {
+  let productionGrid = document.getElementById('prodgrid');
+  let elementCards = Array.from(productionGrid.querySelectorAll('.pcard'));
+  
+  if (sortingCriteria === 'default') return;
+  
+  elementCards.sort((cardA, cardB) => {
+    let numericalPriceA = parseFloat(cardA.getAttribute('data-price'));
+    let numericalPriceB = parseFloat(cardB.getAttribute('data-price'));
+    let alphaNameA = cardA.getAttribute('data-name').toLowerCase();
+    let alphaNameB = cardB.getAttribute('data-name').toLowerCase();
+    
+    if (sortingCriteria === 'price-asc') return numericalPriceA - numericalPriceB;
+    if (sortingCriteria === 'price-desc') return numericalPriceB - numericalPriceA;
+    if (sortingCriteria === 'name') return alphaNameA.localeCompare(alphaNameB);
+    return 0;
+  });
+  
+  productionGrid.innerHTML = '';
+  elementCards.forEach(card => productionGrid.appendChild(card));
+}
+
+function launchQuickView(buttonContext) {
+  const primaryCardNode = buttonContext.closest('.pcard');
+  selectedItemName = primaryCardNode.getAttribute('data-name');
+  selectedItemPrice = parseFloat(primaryCardNode.getAttribute('data-price'));
+  
+  const extractPrice = primaryCardNode.querySelector('.pprice').innerText;
+  const extractDescription = primaryCardNode.querySelector('.pdesc').innerText;
+  const extractCategory = primaryCardNode.querySelector('.plabel').innerText;
+  const extractIcon = primaryCardNode.querySelector('.pimg span').innerText;
+
+  document.getElementById('m-name').innerText = selectedItemName;
+  document.getElementById('m-price').innerText = extractPrice;
+  document.getElementById('m-desc').innerText = extractDescription;
+  document.getElementById('m-cat').innerText = extractCategory;
+  document.getElementById('m-icon').innerText = extractIcon;
+
+  currentQuantity = 1;
+  document.getElementById('qty-val').innerText = currentQuantity;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function changeQty(deltaAmount) {
+  currentQuantity += deltaAmount;
+  if (currentQuantity < 1) currentQuantity = 1;
+  document.getElementById('qty-val').innerText = currentQuantity;
+}
+
+function executeAddToBag() {
+  closeModal();
+  
+  const existingCartIndex = memoryCart.findIndex(item => item.name === selectedItemName);
+  if(existingCartIndex > -1) {
+    memoryCart[existingCartIndex].qty += currentQuantity;
+  } else {
+    memoryCart.push({
+      name: selectedItemName,
+      price: selectedItemPrice,
+      qty: currentQuantity
+    });
+  }
+
+  refreshCartDOM();
+
+  const interfaceToast = document.getElementById('bag-toast');
+  document.getElementById('toast-text').innerText = `Added (${currentQuantity}x) ${selectedItemName} to bag!`;
+  interfaceToast.classList.add('show');
+  setTimeout(() => { interfaceToast.classList.remove('show'); }, 3500);
+}
+
+function removeItemFromCart(itemName) {
+  memoryCart = memoryCart.filter(item => item.name !== itemName);
+  refreshCartDOM();
+}
+
+function refreshCartDOM() {
+  const container = document.getElementById('cart-items-container');
+  let globalItemCounter = 0;
+  let totalAggregatedPrice = 0;
+
+  if (memoryCart.length === 0) {
+    container.innerHTML = '<p class="cart-empty-msg">Your bag is completely empty.</p>';
+  } else {
+    container.innerHTML = '';
+    memoryCart.forEach(item => {
+      globalItemCounter += item.qty;
+      totalAggregatedPrice += (item.price * item.qty);
+
+      const htmlNodeItem = document.createElement('div');
+      htmlNodeItem.classList.add('cart-item');
+      htmlNodeItem.innerHTML = `
+        <div class="cart-item-details">
+          <span class="cart-item-name">${item.name}</span>
+          <span class="cart-item-meta">Qty: ${item.qty}</span>
+          <button class="cart-item-remove" onclick="removeItemFromCart('${item.name}')">Remove</button>
+        </div>
+        <span class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</span>
+      `;
+      container.appendChild(htmlNodeItem);
+    });
+  }
+
+  document.getElementById('floating-bag-count').innerText = globalItemCounter;
+  document.getElementById('cart-total-val').innerText = `$${totalAggregatedPrice.toFixed(2)}`;
+}
+</script>
+
+</body>
+</html>
